@@ -1,0 +1,246 @@
+ <!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parque Diversiones - Gestión de Atracciones</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">Parque Aventuras</div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a class="nav-link active" data-view="attractions">
+                    <span>🎡 Atracciones</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-view="tickets">
+                    <span>🎟️ Boletos</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-view="schedules">
+                    <span>🕒 Horarios</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-view="purchases">
+                    <span>📜 Mis Compras</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-view="promotions">
+                    <span>🎁 Promociones</span>
+                </a>
+            </li>
+        </ul>
+        <div style="margin-top: auto; color: var(--text-muted); font-size: 0.8rem;">
+            © 2026 Dept. Tecnología
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- View: Attractions -->
+        <section id="view-attractions" class="view-section active">
+            <header>
+                <div>
+                    <h1>Gestión de Atracciones</h1>
+                    <p style="color: var(--text-muted)">Catálogo administrativo del parque</p>
+                </div>
+                <button id="btnAdd" class="btn btn-primary">
+                    <span>+ Nueva Atracción</span>
+                </button>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Atracciones</h3>
+                    <div id="statTotal" class="value">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Activas</h3>
+                    <div id="statActive" class="value" style="color: var(--success)">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>En Mantenimiento</h3>
+                    <div id="statMaint" class="value" style="color: var(--warning)">0</div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <table id="attractionsTable">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Estado</th>
+                            <th>Altura Mín.</th>
+                            <th>Espera Prom.</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attractionsList">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- View: Tickets -->
+        <section id="view-tickets" class="view-section">
+            <header>
+                <div>
+                    <h1>Compra de Boletos</h1>
+                    <p style="color: var(--text-muted)">Selecciona tus entradas para el parque</p>
+                </div>
+            </header>
+
+            <div id="ticketsContainer" class="tickets-grid">
+                <!-- Dynamic ticket cards -->
+            </div>
+
+            <div class="main-content"
+                style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 id="totalPurchase" style="font-size: 1.5rem;">Total: ₡0</h2>
+                </div>
+                <button id="btnBuyTickets" class="btn btn-primary" style="padding: 1rem 3rem;">
+                    Confirmar Compra
+                </button>
+            </div>
+        </section>
+
+        <!-- View: Schedules -->
+        <section id="view-schedules" class="view-section">
+            <header>
+                <div>
+                    <h1>Horarios del Parque</h1>
+                    <p style="color: var(--text-muted)">Información oficial de apertura y cierre</p>
+                </div>
+            </header>
+
+            <div id="scheduleContainer" class="main-content">
+                <!-- Dynamic schedule items -->
+            </div>
+        </section>
+
+        <!-- View: Purchases -->
+        <section id="view-purchases" class="view-section">
+            <header>
+                <div>
+                    <h1>Historial de Compras</h1>
+                    <p style="color: var(--text-muted)">Registro de tus boletos adquiridos</p>
+                </div>
+            </header>
+
+            <div class="main-content">
+                <table id="purchasesTable">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>ID Compra</th>
+                            <th>Boletos</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchasesList">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- View: Promotions -->
+        <section id="view-promotions" class="view-section">
+            <header>
+                <div>
+                    <h1>Promociones Especiales</h1>
+                    <p style="color: var(--text-muted)">Aprovecha nuestros descuentos exclusivos</p>
+                </div>
+            </header>
+
+            <div id="promotionsContainer" class="tickets-grid">
+                <!-- Dynamic promotion cards -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="modalAttr" class="modal-overlay">
+        <div class="modal">
+            <h2 id="modalTitle" style="margin-bottom: 2rem;">Nueva Atracción</h2>
+            <form id="attrForm">
+                <input type="hidden" id="attrId">
+                <div class="form-group">
+                    <label for="name">Nombre de la Atracción</label>
+                    <input type="text" id="name" required placeholder="Ej. Dragon Coaster">
+                </div>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label for="category">Categoría</label>
+                        <select id="category" required>
+                            <option value="infantil">Infantil</option>
+                            <option value="familiar">Familiar</option>
+                            <option value="extrema">Extrema</option>
+                            <option value="acuática">Acuática</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="status">Estado</label>
+                        <select id="status" required>
+                            <option value="activa">Activa</option>
+                            <option value="en mantenimiento">En Mantenimiento</option>
+                            <option value="fuera de servicio">Fuera de Servicio</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label for="minHeight">Altura Mínima (cm)</label>
+                        <input type="number" id="minHeight" required min="0">
+                    </div>
+                    <div>
+                        <label for="avgWaitTime">Espera Prom. (min)</label>
+                        <input type="number" id="avgWaitTime" required min="0">
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                    <button type="button" id="btnCancel" class="btn"
+                        style="background: transparent; color: var(--text-muted)">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Promotion Detail -->
+    <div id="modalPromo" class="modal-overlay">
+        <div class="modal" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎁</div>
+            <h2 id="promoTitle" style="margin-bottom: 1rem;">Título de Promo</h2>
+            <p id="promoDesc" style="color: var(--text-muted); line-height: 1.6; margin-bottom: 2rem;">Descripción
+                detallada.</p>
+            <div id="promoBadge" class="status-badge" style="display: inline-block; margin-bottom: 2rem;">ACTIVA</div>
+
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <button id="btnGoBuy" class="btn btn-primary" style="justify-content: center;">
+                    🛒 Aprovechar Oferta Ahora
+                </button>
+                <button id="btnCancelPromo" class="btn"
+                    style="background: transparent; color: var(--text-muted); justify-content: center;">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../JS/main.js"></script>
+</body>
+
+</html>

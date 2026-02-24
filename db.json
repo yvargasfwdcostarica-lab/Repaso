@@ -1,0 +1,45 @@
+{
+  "attractions": [
+    {
+      "id": "1",
+      "name": "Dragon Coaster",
+      "category": "extrema",
+      "status": "activa",
+      "minHeight": 140,
+      "avgWaitTime": 30
+    },
+    {
+      "id": "2",
+      "name": "Carousel",
+      "category": "infantil",
+      "status": "activa",
+      "minHeight": 0,
+      "avgWaitTime": 10
+    },
+    {
+      "id": "3",
+      "name": "River Splash",
+      "category": "acuática",
+      "status": "en mantenimiento",
+      "minHeight": 120,
+      "avgWaitTime": 45
+    },
+    {
+      "id": "4",
+      "name": "Giant Ferris Wheel",
+      "category": "familiar",
+      "status": "activa",
+      "minHeight": 100,
+      "avgWaitTime": 20
+    },
+    {
+      "id": "faad",
+      "name": "Test Attraction",
+      "category": "familiar",
+      "status": "activa",
+      "minHeight": 0,
+      "avgWaitTime": 5
+    }
+  ],
+  "purchases": []
+}
